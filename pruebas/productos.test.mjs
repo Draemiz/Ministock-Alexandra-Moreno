@@ -14,6 +14,10 @@ const firestore = {
   orderBy: mock.fn((...args) => args),
   query: mock.fn((coleccion, ...condiciones) => ({ coleccion, condiciones })),
   onSnapshot: mock.fn(),
+  getDocs: mock.fn(),
+  getCountFromServer: mock.fn(),
+  limit: mock.fn((cantidad) => ({ limite: cantidad })),
+  startAfter: mock.fn((documento) => ({ despues: documento })),
 }
 
 mock.module('firebase/firestore', { namedExports: firestore })
@@ -92,4 +96,24 @@ test('consulta en tiempo real, aplica el filtro en Firestore y devuelve la cance
     coleccion: 'productos',
     condiciones: [['categoria', '==', 'Tecnología'], ['stock', '>', 0], ['stock', 'asc']],
   })
+})
+
+test('pagina de cinco en cinco usando el último documento como cursor', async () => {
+  const docs = productos.map((producto, index) => ({ id: String(index), data: () => producto }))
+  firestore.getCountFromServer.mock.mockImplementation(async () => ({ data: () => ({ count: 12 }) }))
+  firestore.getDocs.mock.mockImplementation(async ({ condiciones }) => {
+    const cursor = condiciones.find((item) => 'despues' in item)?.despues
+    const inicio = cursor ? docs.indexOf(cursor) + 1 : 0
+    const limite = condiciones.find((item) => 'limite' in item).limite
+    return { docs: docs.slice(inicio, inicio + limite) }
+  })
+
+  const primera = await servicio.consultarPaginaProductos()
+  const segunda = await servicio.consultarPaginaProductos(primera.cursorSiguiente)
+  const tercera = await servicio.consultarPaginaProductos(segunda.cursorSiguiente)
+  assert.deepEqual([primera, segunda, tercera].map((pagina) => pagina.productos.length), [5, 5, 2])
+  assert.equal(primera.total, 12)
+  assert.equal(segunda.productos[0].id, '5')
+  assert.equal(tercera.productos[0].id, '10')
+  assert.deepEqual(firestore.orderBy.mock.calls.at(-1).arguments, ['nombre', 'asc'])
 })

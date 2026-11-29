@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ProductoForm from './components/ProductoForm'
+import ProductoPaginacion from './components/ProductoPaginacion'
 import ProductoTabla from './components/ProductoTabla'
 import {
   eliminarProducto,
@@ -84,6 +85,7 @@ export default function App() {
           />
         )}
       </section>
+      <ProductoPaginacion />
     </main>
   )
 }

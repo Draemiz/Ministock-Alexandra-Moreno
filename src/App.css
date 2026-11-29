@@ -116,3 +116,29 @@
   .registro, .lista-productos { padding: 1rem; }
   .registro fieldset { grid-template-columns: minmax(0, 1fr); }
 }
+
+.inventario-paginado .tabla-productos table { min-width: 0; }
+.inventario-paginado .tabla-productos { margin-top: 0.75rem; }
+
+.controles-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.controles-paginacion button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #143357;
+  border-radius: 1rem;
+  background: #143357;
+  color: #fff;
+}
+
+.controles-paginacion button:disabled {
+  border-color: #dce1e7;
+  background: #fff;
+  color: #61738b;
+}

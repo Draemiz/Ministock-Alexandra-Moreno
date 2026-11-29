@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, deleteField, doc, onSnapshot, orderBy, query, updateDoc, where } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, deleteField, doc, getCountFromServer, getDocs, limit, onSnapshot, orderBy, query, startAfter, updateDoc, where, type QueryDocumentSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 import type { Producto } from '../types/Producto'
 
@@ -64,7 +64,10 @@ export function observarProductos(
   informarError: (error: Error) => void,
 ) {
   const consulta = soloTecnologia
-    ? query(productos, where('categoria', '==', 'Tecnología'), where('stock', '>', 0), orderBy('stock', 'asc'))
+    ? query(productos,
+      where('categoria', '==', 'Tecnología'),
+      where('stock', '>', 0),
+      orderBy('stock', 'asc'))
     : productos
 
   return onSnapshot(
@@ -75,4 +78,26 @@ export function observarProductos(
     }))),
     informarError,
   )
+}
+
+export const TAMANO_PAGINA = 5
+
+export async function consultarPaginaProductos(cursor?: QueryDocumentSnapshot) {
+  const orden = query(productos, orderBy('nombre', 'asc'))
+  const pagina = cursor
+    ? query(orden, startAfter(cursor), limit(TAMANO_PAGINA))
+    : query(orden, limit(TAMANO_PAGINA))
+  const [resultado, conteo] = await Promise.all([
+    getDocs(pagina),
+    getCountFromServer(orden),
+  ])
+
+  return {
+    productos: resultado.docs.map((documento) => ({
+      ...(documento.data() as Producto),
+      id: documento.id,
+    })),
+    cursorSiguiente: resultado.docs.at(-1),
+    total: conteo.data().count,
+  }
 }

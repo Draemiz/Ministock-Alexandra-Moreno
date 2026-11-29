@@ -19,8 +19,10 @@ export default function ProductoForm({ producto, cancelar }: Props) {
     const datos = new FormData(formulario)
     const nombre = String(datos.get('nombre') ?? '').trim()
     const categoria = String(datos.get('categoria') ?? '').trim()
-    const precio = formulario.querySelector<HTMLInputElement>('#producto-precio')?.valueAsNumber ?? NaN
-    const stock = formulario.querySelector<HTMLInputElement>('#producto-stock')?.valueAsNumber ?? NaN
+    const precio = formulario.querySelector<HTMLInputElement>
+    ('#producto-precio')?.valueAsNumber ?? NaN
+    const stock = formulario.querySelector<HTMLInputElement>
+    ('#producto-stock')?.valueAsNumber ?? NaN
 
     setError('')
     setConfirmacion('')
@@ -62,7 +64,8 @@ export default function ProductoForm({ producto, cancelar }: Props) {
         <fieldset disabled={guardando} aria-label="Datos del producto">
           <label>
             Nombre
-            <input name="nombre" placeholder="Laptop HP" defaultValue={producto?.nombre} required />
+            <input name="nombre" placeholder="Laptop HP"
+            defaultValue={producto?.nombre} required />
           </label>
           <label>
             Categoría
@@ -78,19 +81,23 @@ export default function ProductoForm({ producto, cancelar }: Props) {
           </label>
           <label>
             Precio
-            <input id="producto-precio" name="precio" placeholder="850" defaultValue={producto?.precio} type="number" min="0" step="any" required />
+            <input id="producto-precio" name="precio" placeholder="850"
+            defaultValue={producto?.precio} type="number" min="0" step="any" required />
           </label>
           <label>
             Stock
-            <input id="producto-stock" name="stock" placeholder="10" defaultValue={producto?.stock} type="number" min="0" step="1" required />
+            <input id="producto-stock" name="stock" placeholder="10"
+            defaultValue={producto?.stock} type="number" min="0" step="1" required />
           </label>
           <label>
             Nombre del proveedor
-            <input name="proveedorNombre" placeholder="Distribuidora ABC" defaultValue={producto?.proveedor?.nombre} />
+            <input name="proveedorNombre" placeholder="Distribuidora ABC"
+            defaultValue={producto?.proveedor?.nombre} />
           </label>
           <label>
             Ciudad del proveedor
-            <input name="proveedorCiudad" placeholder="Quito" defaultValue={producto?.proveedor?.ciudad} />
+            <input name="proveedorCiudad" placeholder="Quito"
+            defaultValue={producto?.proveedor?.ciudad} />
           </label>
           <small>El proveedor es opcional. Si lo indicas, completa ambos campos.</small>
           <button type="submit">{guardando ? 'Guardando…' : 'Guardar producto'}</button>
