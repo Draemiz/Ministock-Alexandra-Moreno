@@ -1,0 +1,122 @@
+[
+  {
+    "nombre": "Laptop HP",
+    "categoria": "Tecnología",
+    "precio": 850,
+    "stock": 10,
+    "proveedor": {
+      "nombre": "Distribuidora ABC",
+      "ciudad": "Quito"
+    }
+  },
+  {
+    "nombre": "Mouse inalámbrico",
+    "categoria": "Tecnología",
+    "precio": 25,
+    "stock": 8,
+    "proveedor": {
+      "nombre": "Importador Imperial",
+      "ciudad": "Cuenca"
+    }
+  },
+  {
+    "nombre": "Monitor Samsung",
+    "categoria": "Tecnología",
+    "precio": 180,
+    "stock": 3,
+    "proveedor": {
+      "nombre": "Tecno Ecuador",
+      "ciudad": "Guayaquil"
+    }
+  },
+  {
+    "nombre": "Teclado mecánico",
+    "categoria": "Tecnología",
+    "precio": 45,
+    "stock": 0,
+    "proveedor": {
+      "nombre": "Tecno Ecuador",
+      "ciudad": "Quito"
+    }
+  },
+  {
+    "nombre": "Silla ergonómica",
+    "categoria": "Oficina",
+    "precio": 120,
+    "stock": 5,
+    "proveedor": {
+      "nombre": "Office Ecuador",
+      "ciudad": "Quito"
+    }
+  },
+  {
+    "nombre": "Tablet Lenovo",
+    "categoria": "Tecnología",
+    "precio": 250,
+    "stock": 4,
+    "proveedor": {
+      "nombre": "Distribuidora ABC",
+      "ciudad": "Quito"
+    }
+  },
+  {
+    "nombre": "Impresora Epson",
+    "categoria": "Tecnología",
+    "precio": 190,
+    "stock": 6,
+    "proveedor": {
+      "nombre": "Tecno Ecuador",
+      "ciudad": "Guayaquil"
+    }
+  },
+  {
+    "nombre": "Audífonos JBL",
+    "categoria": "Tecnología",
+    "precio": 55,
+    "stock": 7,
+    "proveedor": {
+      "nombre": "Importador Imperial",
+      "ciudad": "Cuenca"
+    }
+  },
+  {
+    "nombre": "Escritorio",
+    "categoria": "Oficina",
+    "precio": 150,
+    "stock": 2,
+    "proveedor": {
+      "nombre": "Office Ecuador",
+      "ciudad": "Quito"
+    }
+  },
+  {
+    "nombre": "Lámpara LED",
+    "categoria": "Hogar",
+    "precio": 35,
+    "stock": 9,
+    "proveedor": {
+      "nombre": "Home Store",
+      "ciudad": "Ambato"
+    }
+  },
+  {
+    "nombre": "Ventilador",
+    "categoria": "Hogar",
+    "precio": 60,
+    "stock": 12,
+    "proveedor": {
+      "nombre": "Home Store",
+      "ciudad": "Ambato"
+    }
+  },
+  {
+    "nombre": "Cámara web",
+    "categoria": "Tecnología",
+    "precio": 50,
+    "stock": 1,
+    "proveedor": {
+      "nombre": "Distribuidora ABC",
+      "ciudad": "Quito"
+    }
+  }
+]
