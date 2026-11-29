@@ -84,7 +84,7 @@
 
 .tabla-productos table {
   width: 100%;
-  min-width: 23rem;
+  min-width: 43.75rem;
   border-collapse: collapse;
   text-align: left;
 }

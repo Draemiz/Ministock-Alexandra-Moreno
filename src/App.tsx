@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ProductoForm from './components/ProductoForm'
+import ProductoTabla from './components/ProductoTabla'
 import {
   eliminarProducto,
   observarProductos,
@@ -72,46 +73,15 @@ export default function App() {
         {errorConsulta && <p role="alert">{errorConsulta.message}</p>}
         {cargando && <p role="status">Cargando productos…</p>}
         {!cargando && !errorConsulta && (
-          productos.length === 0 ? <p>No hay productos para mostrar.</p> : (
-            <div className="tabla-productos">
-              <table aria-labelledby="lista-titulo">
-                <thead>
-                  <tr>
-                    <th scope="col">Nombre</th>
-                    <th scope="col">Precio</th>
-                    <th scope="col">Stock</th>
-                    <th scope="col">Acciones</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {productos.map((producto) => (
-                    <tr key={producto.id}>
-                      <td>
-                        {producto.nombre}
-                        <small>{producto.categoria}</small>
-                        {producto.proveedor && (
-                          <small>{producto.proveedor.nombre} · {producto.proveedor.ciudad}</small>
-                        )}
-                      </td>
-                      <td>{producto.precio}</td>
-                      <td>{producto.stock}</td>
-                      <td>
-                        <div className="acciones-producto">
-                          <button type="button" onClick={() => {
-                            setEditando(producto)
-                            document.getElementById('registro-titulo')?.scrollIntoView()
-                          }}>Editar</button>
-                          <button type="button" disabled={eliminando} onClick={() => void borrar(producto)}>
-                            Eliminar
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )
+          <ProductoTabla
+            productos={productos}
+            eliminando={eliminando}
+            onEditar={(producto) => {
+              setEditando(producto)
+              document.getElementById('registro-titulo')?.scrollIntoView()
+            }}
+            onEliminar={(producto) => void borrar(producto)}
+          />
         )}
       </section>
     </main>
